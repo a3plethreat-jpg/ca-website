@@ -24,6 +24,10 @@ services:
         sync: false
       - key: INQUIRY_TO_EMAIL # where inquiries are delivered
         value: info@coachatriplethreat.com
+      - key: TELEGRAM_BOT_TOKEN # bot token: instant Telegram ping for each inquiry/order
+        sync: false
+      - key: TELEGRAM_CHAT_ID # chat/group id that receives the pings
+        sync: false
       - key: BASE44_TOKEN # Base44 token: copies each inquiry/order to the Meka agent
         sync: false
 
