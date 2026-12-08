@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "./lib/content";
+import VisitBeacon from "./components/VisitBeacon";
 
 const barlow = localFont({
   src: [
@@ -50,7 +51,10 @@ export const viewport: Viewport = { themeColor: "#080A0C" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
-      <body className="grain">{children}</body>
+      <body className="grain">
+        {children}
+        <VisitBeacon />
+      </body>
     </html>
   );
 }
