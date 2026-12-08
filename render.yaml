@@ -24,6 +24,8 @@ services:
         sync: false
       - key: INQUIRY_TO_EMAIL # where inquiries are delivered
         value: info@coachatriplethreat.com
+      - key: BASE44_TOKEN # Base44 token: copies each inquiry/order to the Meka agent
+        sync: false
 
       # ---- Public site settings (all optional; defaults live in app/lib/content.ts) ----
       - key: NEXT_PUBLIC_DUDOY_CHAT_URL
