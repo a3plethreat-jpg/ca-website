@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { site } from "../../lib/content";
 import { inquirySchema } from "../../lib/inquiry";
 import { mailProvider, sendMail } from "../../lib/mailer";
+import { forwardToMeka } from "../../lib/meka";
 
 export const runtime = "nodejs";
 
@@ -123,6 +124,9 @@ export async function POST(req: Request) {
           d.message,
         ]
   ).join("\n");
+
+  // Copy every real submission to the Base44 agent Meka (no-op without BASE44_TOKEN).
+  await forwardToMeka(isOrder ? "order" : "inquiry", text);
 
   const defaultTo = process.env.INQUIRY_TO_EMAIL || "info@coachatriplethreat.com";
   const recipients = routeFor(d.inquiryType, defaultTo);
