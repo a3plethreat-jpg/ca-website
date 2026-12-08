@@ -3,6 +3,7 @@ import { site } from "../../lib/content";
 import { inquirySchema } from "../../lib/inquiry";
 import { mailProvider, sendMail } from "../../lib/mailer";
 import { forwardToMeka } from "../../lib/meka";
+import { notifyTelegram } from "../../lib/telegram";
 
 export const runtime = "nodejs";
 
@@ -126,7 +127,11 @@ export async function POST(req: Request) {
   ).join("\n");
 
   // Copy every real submission to the Base44 agent Meka (no-op without BASE44_TOKEN).
-  await forwardToMeka(isOrder ? "order" : "inquiry", text);
+  // ...and ping the team on Telegram right away (no-op without TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID).
+  await Promise.allSettled([
+    forwardToMeka(isOrder ? "order" : "inquiry", text),
+    notifyTelegram(isOrder ? "order" : "inquiry", text),
+  ]);
 
   const defaultTo = process.env.INQUIRY_TO_EMAIL || "info@coachatriplethreat.com";
   const recipients = routeFor(d.inquiryType, defaultTo);
